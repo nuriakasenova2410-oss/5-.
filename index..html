@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ондық бөлшектер / Десятичные дроби — 5 класс</title>
+
+<style>
+/* =========================
+   Академическая тема №5
+========================= */
+:root{
+    --primary:#1f3557;
+    --accent:#27c2d1;
+    --paper:#ffffff;
+    --bg:#f4f6f9;
+    --success:#63b66f;
+    --error:#d96b6b;
+    --text:#222;
+    --border:#dfe5ec;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+}
+
+header{
+    background:var(--primary);
+    color:white;
+    padding:25px;
+    text-align:center;
+}
+
+.header__title{
+    font-size:2rem;
+    margin-bottom:8px;
+}
+
+nav{
+    background:white;
+    border-bottom:1px solid var(--border);
+    padding:15px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    border-radius:8px;
+    padding:10px 16px;
+    font-weight:bold;
+}
+
+.btn{
+    background:var(--accent);
+    color:white;
+}
+
+.btn-secondary{
+    background:var(--primary);
+    color:white;
+}
+
+main{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+section{
+    margin-bottom:30px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+    margin-bottom:15px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.tag{
+    display:inline-block;
+    background:var(--accent);
+    color:white;
+    padding:4px 10px;
+    border-radius:20px;
+    margin:3px;
+    font-size:.9rem;
+}
+
+.math-card h3{
+    color:var(--primary);
+    margin-bottom:10px;
+}
+
+.lab-controls{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.range-value{
+    font-weight:bold;
+    color:var(--primary);
+}
+
+svg{
+    width:100%;
+    max-width:700px;
+    display:block;
+    margin:auto;
+    background:white;
+    border-radius:12px;
+    border:1px solid var(--border);
+}
+
+.example{
+    border-left:6px solid var(--accent);
+    background:white;
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:10px;
+}
+
+ins{
+    text-decoration-thickness:3px;
+    color:var(--primary);
+}
+
+.trainer-item{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
+.trainer-item input{
+    padding:8px;
+    width:120px;
+    margin-right:10px;
+}
+
+.feedback{
+    display:none;
+    margin-top:10px;
+    padding:10px;
+    border-radius:8px;
+}
+
+.success{
+    background:#e8f7eb;
+    color:#1d6b29;
+}
+
+.error{
+    background:#fdeaea;
+    color:#8f2222;
+}
+
+aside{
+    background:#fff8dd;
+    border-left:6px solid #f0c330;
+    padding:20px;
+    border-radius:10px;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    color:#666;
+}
+
+ul{
+    margin-left:20px;
+}
+
+.print-btn{
+    background:var(--success);
+}
+
+/* =========================
+   Print
+========================= */
+@media print{
+
+    nav,
+    button,
+    input,
+    .feedback,
+    .lab-controls{
+        display:none !important;
+    }
+
+    body{
+        background:white;
+        color:black;
+    }
+
+    .card,
+    .trainer-item,
+    .example,
+    aside{
+        box-shadow:none;
+        border:1px solid #000;
+    }
+
+    header{
+        background:white;
+        color:black;
+        border-bottom:2px solid black;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1 class="header__title" data-i18n="title">Десятичные дроби</h1>
+    <p data-i18n="subtitle">Интерактивный гид по математике для 5 класса</p>
+</header>
+
+<nav>
+    <button class="btn-secondary" onclick="setLang('ru')">🇷🇺 Русский</button>
+    <button class="btn-secondary" onclick="setLang('kz')">🇰🇿 Қазақша</button>
+    <button class="print-btn" onclick="window.print()" data-i18n="pdf">
+        Скачать PDF
+    </button>
+</nav>
+
+<main>
+
+<section>
+<div class="card">
+<h2 data-i18n="introTitle">Зачем нужны десятичные дроби?</h2>
+
+<p data-i18n="introText">
+Мы встречаем десятичные дроби каждый день.
+</p>
+
+<div>
+<span class="tag">0,5 кг</span>
+<span class="tag">1,25 м</span>
+<span class="tag">3,75 л</span>
+<span class="tag">99,99 ₸</span>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2 data-i18n="theoryTitle">Теория</h2>
+
+<div class="grid">
+
+<article class="card math-card">
+<h3 data-i18n="card1">Что такое десятичная дробь?</h3>
+
+<p data-i18n="card1Text">
+Дробь, записанная через запятую.
+</p>
+
+<math>
+<mn>3</mn>
+<mo>,</mo>
+<mn>45</mn>
+</math>
+
+</article>
+
+<article class="card math-card">
+<h3 data-i18n="card2">Разряды</h3>
+
+<p data-i18n="card2Text">
+После запятой идут десятые, сотые и тысячные.
+</p>
+
+<math>
+<mn>7</mn>
+<mo>,</mo>
+<mn>3</mn>
+<mn>5</mn>
+<mn>2</mn>
+</math>
+
+</article>
+
+<article class="card math-card">
+<h3 data-i18n="card3">Связь с обычными дробями</h3>
+
+<math>
+<mfrac>
+<mn>5</mn>
+<mn>10</mn>
+</mfrac>
+<mo>=</mo>
+<mn>0</mn>
+<mo>,</mo>
+<mn>5</mn>
+</math>
+
+</article>
+
+<article class="card math-card">
+<h3 data-i18n="card4">Сравнение</h3>
+
+<p data-i18n="card4Text">
+Сначала сравниваем целые части, затем дробные.
+</p>
+
+<math>
+<mn>2</mn>
+<mo>,</mo>
+<mn>8</mn>
+<mo>&gt;</mo>
+<mn>2</mn>
+<mo>,</mo>
+<mn>5</mn>
+</math>
+
+</article>
+
+</div>
+</section>
+
+<section>
+<div class="card">
+
+<h2 data-i18n="labTitle">Лаборатория десятичных дробей</h2>
+
+<div class="lab-controls">
+<label>
+<span data-i18n="sliderText">Выберите значение:</span>
+<span id="rangeValue" class="range-value">0.5</span>
+</label>
+
+<input type="range"
+min="0"
+max="10"
+step="0.1"
+value="0.5"
+id="decimalRange">
+</div>
+
+<svg id="decimalSVG" viewBox="0 0 700 120"></svg>
+
+</div>
+</section>
+
+<section>
+
+<h2 data-i18n="examplesTitle">Разбор примеров</h2>
+
+<div class="example">
+<strong>2,5</strong> =
+<ins>2 целых</ins> +
+<ins>5 десятых</ins>
+</div>
+
+<div class="example">
+<strong>0,8</strong> =
+<ins>8/10</ins>
+</div>
+
+<div class="example">
+<strong>1,25</strong> =
+<ins>1 целая</ins> +
+<ins>25 сотых</ins>
+</div>
+
+</section>
+
+<section>
+
+<div class="card">
+<h2 data-i18n="trainerTitle">Тренажёр (10 заданий)</h2>
+
+<div id="trainer"></div>
+
+</div>
+
+</section>
+
+<aside>
+<h3 data-i18n="tipsTitle">Ловушки и лайфхаки</h3>
+
+<ul>
+<li data-i18n="tip1">0,5 и 0,50 — одинаковые числа.</li>
+<li data-i18n="tip2">Не забывай запятую.</li>
+<li data-i18n="tip3">Сравнивай цифры по разрядам.</li>
+<li data-i18n="tip4">Добавление нулей справа не меняет значение.</li>
+</ul>
+
+</aside>
+
+<section>
+<div class="card">
+<h2 data-i18n="summaryTitle">Итоги</h2>
+
+<ul>
+<li data-i18n="sum1">Десятичные дроби записываются через запятую.</li>
+<li data-i18n="sum2">После запятой идут десятые, сотые, тысячные.</li>
+<li data-i18n="sum3">Их можно сравнивать и переводить в обычные дроби.</li>
+</ul>
+</div>
+</section>
+
+</main>
+
+<footer>
+© Interactive Math Guide
+</footer>
+
+<script>
+
+/* =========================
+   Переводы
+========================= */
+
+const translations = {
+
+ru:{
+title:"Десятичные дроби",
+subtitle:"Интерактивный гид по математике для 5 класса",
+pdf:"Скачать PDF",
+
+introTitle:"Зачем нужны десятичные дроби?",
+introText:"Мы встречаем десятичные дроби каждый день: в магазине, при измерениях длины, массы и объёма.",
+
+theoryTitle:"Теория",
+
+card1:"Что такое десятичная дробь?",
+card1Text:"Дробь, записанная через запятую.",
+
+card2:"Разряды",
+card2Text:"После запятой идут десятые, сотые и тысячные.",
+
+card3:"Связь с обычными дробями",
+card4:"Сравнение",
+card4Text:"Сначала сравниваем целые части, затем дробные.",
+
+labTitle:"Лаборатория десятичных дробей",
+sliderText:"Выберите значение:",
+
+examplesTitle:"Разбор примеров",
+
+trainerTitle:"Тренажёр (10 заданий)",
+
+tipsTitle:"Ловушки и лайфхаки",
+tip1:"0,5 и 0,50 — одинаковые числа.",
+tip2:"Не забывай запятую.",
+tip3:"Сравнивай цифры по разрядам.",
+tip4:"Добавление нулей справа не меняет значение.",
+
+summaryTitle:"Итоги",
+sum1:"Десятичные дроби записываются через запятую.",
+sum2:"После запятой идут десятые, сотые, тысячные.",
+sum3:"Их можно сравнивать и переводить в обычные дроби."
+},
+
+kz:{
+title:"Ондық бөлшектер",
+subtitle:"5-сыныпқа арналған интерактивті математика нұсқаулығы",
+pdf:"PDF жүктеу",
+
+introTitle:"Ондық бөлшектер не үшін қажет?",
+introText:"Ондық бөлшектерді күнделікті өмірде қолданамыз: дүкенде, ұзындықты, салмақты және көлемді өлшеуде.",
+
+theoryTitle:"Теория",
+
+card1:"Ондық бөлшек деген не?",
+card1Text:"Үтір арқылы жазылатын бөлшек.",
+
+card2:"Разрядтар",
+card2Text:"Үтірден кейін ондықтар, жүздіктер және мыңдықтар жазылады.",
+
+card3:"Жай бөлшекпен байланысы",
+card4:"Салыстыру",
+card4Text:"Алдымен бүтін бөліктерді, кейін бөлшек бөліктерді салыстырамыз.",
+
+labTitle:"Ондық бөлшектер зертханасы",
+sliderText:"Мәнді таңдаңыз:",
+
+examplesTitle:"Мысалдарды талдау",
+
+trainerTitle:"Жаттығу (10 тапсырма)",
+
+tipsTitle:"Қателіктер мен кеңестер",
+tip1:"0,5 және 0,50 бірдей сан.",
+tip2:"Үтірді ұмытпа.",
+tip3:"Сандарды разряд бойынша салыстыр.",
+tip4:"Оң жақтағы нөлдер мәнді өзгертпейді.",
+
+summaryTitle:"Қорытынды",
+sum1:"Ондық бөлшектер үтір арқылы жазылады.",
+sum2:"Үтірден кейін ондықтар, жүздіктер, мыңдықтар келеді.",
+sum3:"Оларды салыстыруға және жай бөлшекке айналдыруға болады."
+}
+};
+
+function setLang(lang){
+
+document.querySelectorAll("[data-i18n]").forEach(el=>{
+const key=el.dataset.i18n;
+if(translations[lang][key]){
+el.textContent=translations[lang][key];
+}
+});
+
+}
+
+/* =========================
+   SVG Визуализация
+========================= */
+
+const slider=document.getElementById("decimalRange");
+const svg=document.getElementById("decimalSVG");
+const valueLabel=document.getElementById("rangeValue");
+
+function drawDecimal(value){
+
+valueLabel.textContent=value;
+
+svg.innerHTML="";
+
+let width=600;
+let filled=(value/10)*width;
+
+let bg=document.createElementNS("http://www.w3.org/2000/svg","rect");
+bg.setAttribute("x",50);
+bg.setAttribute("y",40);
+bg.setAttribute("width",width);
+bg.setAttribute("height",30);
+bg.setAttribute("fill","#e5edf3");
+
+svg.appendChild(bg);
+
+let fill=document.createElementNS("http://www.w3.org/2000/svg","rect");
+fill.setAttribute("x",50);
+fill.setAttribute("y",40);
+fill.setAttribute("width",filled);
+fill.setAttribute("height",30);
+fill.setAttribute("fill","#27c2d1");
+
+svg.appendChild(fill);
+
+for(let i=0;i<=10;i++){
+
+let line=document.createElementNS("http://www.w3.org/2000/svg","line");
+
+line.setAttribute("x1",50+i*60);
+line.setAttribute("y1",35);
+
+line.setAttribute("x2",50+i*60);
+line.setAttribute("y2",75);
+
+line.setAttribute("stroke","#555");
+
+svg.appendChild(line);
+
+}
+
+}
+
+drawDecimal(slider.value);
+
+slider.addEventListener("input",()=>{
+drawDecimal(slider.value);
+});
+
+/* =========================
+   Тренажер
+========================= */
+
+const tasks=[
+["0,5 = ?/10","5"],
+["0,8 = ?/10","8"],
+["1,2 санының бүтін бөлігі","1"],
+["2,75 санының бүтін бөлігі","2"],
+["0,25 = ?/100","25"],
+["3,5 > 3,2 ? (да/нет)","да"],
+["0,9 > 0,7 ? (да/нет)","да"],
+["1,00 = ?","1"],
+["4,3 санының ондық бөлігі","3"],
+["2,50 = ?","2,5"]
+];
+
+const trainer=document.getElementById("trainer");
+
+tasks.forEach((t,index)=>{
+
+trainer.innerHTML+=`
+<div class="trainer-item">
+<p>${index+1}. ${t[0]}</p>
+
+<input type="text" id="ans${index}">
+<button class="btn" onclick="checkAnswer(${index})">
+Проверить
+</button>
+
+<div id="fb${index}" class="feedback"></div>
+</div>
+`;
+
+});
+
+function normalize(v){
+return v.toString()
+.trim()
+.toLowerCase()
+.replace(/\s+/g,'');
+}
+
+function checkAnswer(i){
+
+const answer=
+normalize(document.getElementById("ans"+i).value);
+
+const correct=
+normalize(tasks[i][1]);
+
+const fb=document.getElementById("fb"+i);
+
+fb.style.display="block";
+
+if(answer===correct){
+
+fb.className="feedback success";
+fb.textContent="✓ Верно!";
+
+}else{
+
+fb.className="feedback error";
+fb.textContent="✗ Неверно. Правильный ответ: "+tasks[i][1];
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
